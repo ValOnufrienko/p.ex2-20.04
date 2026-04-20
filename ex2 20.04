@@ -1,0 +1,53 @@
+import numpy as np
+
+# Створення структурованого масиву з даних на фото
+data = [
+    ("Bowhead whale", 9000, 60.0),
+    ("Blue whale", 20000, 120.0),
+    ("Fin whale", 100000, 70.0),
+    ("Humpback whale", 80000, 30.0),
+    ("Gray whale", 26000, 35.0),
+    ("Atlantic white-sided dolphin", 250000, 0.235),
+    ("Pacific white-sided dolphin", 1000000, 0.15),
+    ("Killer whale", 100000, 4.5),
+    ("Narwhal", 25000, 1.5),
+    ("Beluga", 100000, 1.5),
+    ("Sperm whale", 2000000, 50.0),
+    ("Baiji", 13, 0.13),
+    ("North Atlantic right whale", 300, 75.0),
+    ("North Pacific right whale", 200, 80.0),
+    ("Southern right whale", 7000, 70.0)
+]
+
+# Визначення типів даних: назва (U50), популяція (i4), маса (f4)
+dtype = [('name', 'U50'), ('population', 'i4'), ('mass', 'f4')]
+whales_array = np.array(data, dtype=dtype)
+
+# Дані для вставки (смугастик Брайда)
+brydes_whale = {"population": 100000, "mass": 25.0}
+
+---
+
+## 1. Впорядкування за масою тіла
+sorted_by_mass = np.sort(whales_array, order='mass')
+# Використовуємо searchsorted для пошуку індексу вставки
+index_mass = np.searchsorted(sorted_by_mass['mass'], brydes_whale['mass'])
+
+print("Впорядковано за масою:")
+for row in sorted_by_mass:
+    print(f"{row['name']:30} | Маса: {row['mass']:>7} т")
+
+print(f"\n[!] Смугастик Брайда (25 т) має бути вставлений за індексом: {index_mass}")
+
+---
+
+## 2. Впорядкування за популяцією
+sorted_by_pop = np.sort(whales_array, order='population')
+# Використовуємо searchsorted для пошуку індексу вставки
+index_pop = np.searchsorted(sorted_by_pop['population'], brydes_whale['population'])
+
+print("\nВпорядковано за популяцією:")
+for row in sorted_by_pop:
+    print(f"{row['name']:30} | Популяція: {row['population']:>10}")
+
+print(f"\n[!] Смугастик Брайда (100,000) має бути вставлений за індексом: {index_pop}")
